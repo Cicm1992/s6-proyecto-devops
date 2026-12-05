@@ -1,0 +1,33 @@
+# Variables de entorno locales
+.env
+.env.*
+
+# Permitir publicar el archivo de ejemplo
+!.env.example
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Entornos virtuales de Python
+.venv/
+venv/
+env/
+
+# Archivos temporales de pruebas
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Configuraciones locales del editor
+.vscode/
+
+# Registros de ejecucion
+*.log
+
+# Archivos temporales del sistema operativo
+Thumbs.db
+Desktop.ini
+.DS_Store

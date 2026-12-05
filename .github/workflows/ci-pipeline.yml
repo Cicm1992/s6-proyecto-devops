@@ -1,0 +1,109 @@
+# Pipeline de integracion continua y despliegue simulado
+# Proyecto SCDA - DevOps Semana 6 - IACC
+
+name: CI-CD SCDA
+
+# Activacion automatica del pipeline
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+# Permisos minimos del workflow
+permissions:
+  contents: read
+
+jobs:
+
+  integracion-continua:
+
+    name: Build, Test y Deploy simulado
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 15
+
+    steps:
+
+      # Etapa 1: obtener el codigo fuente
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      # Etapa 2: preparar variables de entorno
+      - name: Configurar entorno de pruebas
+        run: cp .env.example .env
+
+      # Etapa 3: validar Docker Compose
+      - name: Validar configuracion Docker Compose
+        run: |
+          docker compose config
+          docker compose config --quiet
+
+      # Etapa 4: construir las imagenes
+      - name: Build de API y frontend
+        run: docker compose build
+
+      # Etapa 5: ejecutar pruebas automatizadas
+      - name: Test unitarios de la API
+        run: |
+          docker compose run --rm --no-deps \
+            -v "${PWD}/api:/pruebas:ro" \
+            api python -m unittest discover \
+            -s /pruebas/tests -v
+
+      # Etapa 6: iniciar servicios para integracion
+      - name: Iniciar entorno de pruebas
+        run: |
+          docker compose up -d --wait --wait-timeout 120
+          docker compose ps
+
+      # Etapa 7: verificar endpoint health
+      - name: Test de disponibilidad de la API
+        run: |
+          curl --fail --silent --show-error \
+            http://localhost:8080/health \
+            | tee health.json
+
+          python3 -c "import json; assert json.load(open('health.json'))['estado'] == 'ok'"
+
+      # Etapa 8: verificar catalogo de documentos
+      - name: Test del catalogo de documentos
+        run: |
+          curl --fail --silent --show-error \
+            http://localhost:8080/api/documentos \
+            | tee documentos.json
+
+          python3 -c "import json; d=json.load(open('documentos.json')); assert d['total']==6 and len(d['documentos'])==6"
+
+      # Etapa 9: verificar interfaz web
+      - name: Test del frontend
+        run: |
+          curl --fail --silent --show-error \
+            http://localhost:8080/ \
+            -o frontend.html
+
+          grep -q "SCDA" frontend.html
+
+      # Etapa 10: despliegue exclusivamente simulado
+      - name: Deploy simulado
+        run: |
+          echo "Validaciones y pruebas completadas."
+          echo "Despliegue simulado autorizado."
+          echo "Comando de despliegue propuesto:"
+          echo "docker compose up -d --build"
+          echo "Servicio disponible en localhost:8080"
+          echo "No se realiza un despliegue externo."
+
+      # Etapa 11: revisar registros de ejecucion
+      - name: Revisar logs de los servicios
+        if: always()
+        run: docker compose logs --no-color
+
+      # Etapa 12: detener el entorno de pruebas
+      - name: Limpieza del entorno
+        if: always()
+        run: docker compose down --remove-orphans

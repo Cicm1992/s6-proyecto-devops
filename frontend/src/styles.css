@@ -1,0 +1,182 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+
+.contenedor {
+    width: 92%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+header {
+    background-color: #16334e;
+    color: white;
+    padding: 30px 0;
+}
+
+header h1 {
+    margin: 0 0 10px;
+    font-size: 28px;
+}
+
+header p {
+    margin: 0;
+    color: #cbd5e1;
+}
+
+main {
+    padding: 30px 0;
+}
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.tarjeta {
+    background-color: white;
+    padding: 24px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+}
+
+.tarjeta h3 {
+    margin: 0 0 15px;
+    font-size: 15px;
+    color: #64748b;
+}
+
+.tarjeta span {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.panel {
+    background-color: white;
+    border-radius: 10px;
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+}
+
+.panel h2 {
+    margin-top: 0;
+    color: #16334e;
+}
+
+.controles {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+select {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: white;
+    font-size: 14px;
+}
+
+button {
+    background-color: #16334e;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background-color: #285675;
+}
+
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: #16334e;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+tbody tr:hover {
+    background-color: #eaf2f8;
+}
+
+.operativo,
+.vigente {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.no-operativo {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.pendiente,
+.revision {
+    color: #a16207;
+    font-weight: bold;
+}
+
+#mensaje {
+    margin: 15px 0;
+    color: #475569;
+}
+
+footer {
+    background-color: #16334e;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+}
+
+footer p {
+    margin: 6px 0;
+}
+
+@media (max-width: 768px) {
+    .indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .controles {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+}

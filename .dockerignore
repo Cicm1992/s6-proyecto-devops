@@ -1,0 +1,22 @@
+# Control de versiones
+.git
+.github
+
+# Variables de entorno locales
+.env
+.env.*
+
+# Configuraciones del editor
+.vscode
+
+# Evidencias y documentacion
+evidencias/
+README.md
+
+# Archivos temporales
+**/__pycache__/
+**/*.pyc
+**/.venv/
+**/venv/
+**/.pytest_cache/
+**/*.log

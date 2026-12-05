@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCDA | Gestión Documental</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <div class="contenedor">
+            <h1>SCDA | Gestión Documental</h1>
+            <p>Sistema de Consulta Documental Administrativa</p>
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="indicadores">
+
+            <article class="tarjeta">
+                <h3>Total de documentos</h3>
+                <span id="total-documentos">0</span>
+            </article>
+
+            <article class="tarjeta">
+                <h3>Categorías disponibles</h3>
+                <span id="total-categorias">0</span>
+            </article>
+
+            <article class="tarjeta">
+                <h3>Estado de la API</h3>
+                <span id="estado-api" class="pendiente">
+                    Verificando...
+                </span>
+            </article>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Catálogo de documentos administrativos</h2>
+
+            <p>
+                Consulte los documentos disponibles,
+                sus categorías, versiones y estados.
+            </p>
+
+            <div class="controles">
+
+                <label for="categoria">
+                    Filtrar por categoría:
+                </label>
+
+                <select id="categoria">
+                    <option value="">
+                        Todas las categorías
+                    </option>
+                </select>
+
+                <button id="actualizar">
+                    Actualizar
+                </button>
+
+            </div>
+
+            <div id="mensaje" role="status"></div>
+
+            <div class="tabla-contenedor">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Documento</th>
+                            <th>Categoría</th>
+                            <th>Versión</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabla-documentos">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>SCDA | Proyecto DevOps - IACC 2026</p>
+        <p>Semana 6 - Infraestructura como Código</p>
+    </footer>
+
+</body>
+</html>

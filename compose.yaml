@@ -1,0 +1,100 @@
+# Proyecto: Sistema de Consulta Documental Administrativa
+# Asignatura: DevOps - Semana 6 - IACC
+# Configuracion declarativa de servicios
+
+services:
+
+  # Servicio API desarrollado con Python Flask
+  api:
+
+    # Construccion de la imagen de la API
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+
+    image: scda-api:1.0
+
+    # Variables de entorno de la aplicacion
+    environment:
+      APP_ENV: ${APP_ENV:-local}
+      API_PORT: ${API_PORT:-5000}
+
+    # Puerto interno sin publicacion al anfitrion
+    expose:
+      - "${API_PORT:-5000}"
+
+    # Conexion a la red interna
+    networks:
+      - red_documental
+
+    # Politica de reinicio
+    restart: unless-stopped
+
+    # Control de seguridad
+    security_opt:
+      - no-new-privileges:true
+
+    # Verificacion del estado de la API
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:${API_PORT:-5000}/health', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # Servicio frontend basado en Nginx
+  frontend:
+
+    # Construccion de la imagen del frontend
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+
+    image: scda-frontend:1.0
+
+    # Publicacion del puerto web
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+
+    # Esperar que la API se encuentre saludable
+    depends_on:
+      api:
+        condition: service_healthy
+
+    # Conexion a la red interna
+    networks:
+      - red_documental
+
+    # Politica de reinicio
+    restart: unless-stopped
+
+    # Control de seguridad
+    security_opt:
+      - no-new-privileges:true
+
+    # Verificacion del frontend y la comunicacion con la API
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - -O
+        - /dev/null
+        - http://127.0.0.1/health
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+# Definicion de la red propia del proyecto
+networks:
+  red_documental:
+    driver: bridge
+
+# No se requieren volumenes persistentes,
+# porque el catalogo contiene datos simulados
+# definidos directamente en el codigo de la API.
