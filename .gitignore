@@ -31,3 +31,6 @@ htmlcov/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Evidencias academicas de uso local
+evidencias/
